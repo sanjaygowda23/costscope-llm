@@ -1,20 +1,15 @@
 import Link from "next/link";
-import { LeverChart } from "@/components/report/LeverChart";
-import { Caveats } from "@/components/report/Method";
+import { Demo } from "@/components/Demo";
+import { FallingBars, HeroArt } from "@/components/HeroArt";
+import { Toggle } from "@/components/Icons";
+import { LeverTiles } from "@/components/LeverTiles";
+import { Reveal } from "@/components/Reveal";
+import { Assumptions, Caveats } from "@/components/report/Method";
 import { Workload } from "@/components/Workload";
-import { catalogue, TIER_SOURCE } from "@/lib/catalogue";
+import { catalogue, PROVIDER_NAMES, TIER_SOURCE } from "@/lib/catalogue";
 import { runEngine } from "@/lib/engine/pipeline";
-import { num, usd } from "@/lib/format";
 import { aiConfigured } from "@/lib/llm";
-import { EXAMPLE_LINES } from "@/lib/workload";
-
-const LEVER_STORY = [
-  ["Cheaper model", "We find the cheapest model whose tier meets your quality need for that task."],
-  ["Routing", "Easy requests go to a small model, but only when that saves 5% or more."],
-  ["Prompt caching", "Input that repeats is billed at the provider's cached price, above its minimum length."],
-  ["Batch", "Work that can wait a day gets the provider's batch or off-peak price."],
-  ["Commitment", "Meterline takes 20% off what is left when you commit to a volume. We show this separately."],
-];
+import { DEMO_LINES } from "@/lib/workload";
 
 // Kept in step with LANDING_COPY.md.
 const QUESTIONS = [
@@ -37,65 +32,77 @@ const QUESTIONS = [
   ],
 ];
 
+const H2 = "text-4xl tracking-tighter sm:text-6xl";
+
+const PROVIDERS = Object.entries(PROVIDER_NAMES).map(([id, name]) => {
+  const models = catalogue.models.filter((m) => m.provider === id);
+  return { id, name, count: models.length, url: models[0].sourceUrl };
+});
+
 export default function Home() {
-  const example = runEngine(EXAMPLE_LINES, catalogue);
+  const cases = DEMO_LINES.map((line) => ({ line, result: runEngine([line], catalogue) }));
   return (
     <>
-      <section className="page pt-12 pb-10 sm:pt-20">
-        <h1 className="max-w-4xl text-4xl leading-tight sm:text-6xl sm:leading-tight">
-          Your LLM bill is too high. See by how much.
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg sm:text-xl">
-          CostScope finds cheaper models, caching and batch savings for your workload, with every price sourced. Free, no
-          login.
-        </p>
-      </section>
-
-      <section id="workloads" className="page scroll-mt-6">
-        <Workload aiEnabled={aiConfigured()} />
-      </section>
-
-      <section className="mt-24 bg-panel py-16 sm:py-24">
-        <div className="page grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
-          <div>
-            <h2 className="text-3xl">An example, worked through</h2>
-            <p className="mt-4">
-              A support bot on Claude Sonnet 4.6 with {num(EXAMPLE_LINES[0].requestsPerMonth)} chats a month, and a nightly
-              job tagging {num(EXAMPLE_LINES[1].requestsPerMonth)} tickets a month on GPT-4o.
-            </p>
-            <p className="mt-6 text-5xl font-semibold tracking-tight">{usd(example.totals.baselineMonthly)}</p>
-            <p>a month today</p>
-            <p className="mt-4 text-5xl font-semibold tracking-tight text-accent">{usd(example.totals.finalMonthly)}</p>
-            <p>a month with every lever</p>
+      <section id="start" className="on-night relative overflow-hidden">
+        <HeroArt />
+        <div className="page relative z-10 pt-8 text-center sm:pt-14">
+          <h1 className="text-[2.6rem] leading-none tracking-[-0.05em] sm:text-7xl lg:text-[6rem]">
+            Your LLM bill is too high. <span className="block">See by how much.</span>
+          </h1>
+          <p className="mx-auto mt-5 mb-8 max-w-2xl text-lg sm:mt-7 sm:mb-10 sm:text-xl">
+            CostScope finds cheaper models, caching and batch savings for your workload, with every price sourced. Free,
+            no login.
+          </p>
+          <Workload aiEnabled={aiConfigured()} />
+        </div>
+        <div className="relative mt-16 sm:mt-24">
+          <FallingBars />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-white" />
+          <div className="page relative">
+            <Demo cases={cases} />
           </div>
-          <LeverChart result={example} />
         </div>
       </section>
 
-      <section id="method" className="page scroll-mt-6 pt-16 sm:pt-24">
-        <h2 className="text-3xl">How we work out the saving</h2>
-        <p className="mt-4 max-w-3xl">
-          Five levers, always in this order. Each one works on the cost left by the one before, so no saving is counted
-          twice. No AI is involved in the maths.
+      <section id="method" className="page scroll-mt-6 pt-24 sm:pt-40">
+        <div className="grid items-end gap-6 lg:grid-cols-2">
+          <h2 className={H2}>Five levers, pulled in order</h2>
+          <p className="max-w-xl text-lg lg:justify-self-end">
+            Each one works on the cost left by the one before, so no saving is counted twice.
+          </p>
+        </div>
+        <LeverTiles />
+      </section>
+
+      <section id="sources" className="page scroll-mt-6 pt-24 sm:pt-40">
+        <h2 className={H2}>AI reads your words. Code does the maths.</h2>
+        <p className="mt-6 max-w-2xl text-lg">
+          The AI helper only fills in the form. Every figure comes from {catalogue.models.length} published prices,
+          checked <span className="whitespace-nowrap">{catalogue.version}</span>, and a fixed calculation you can
+          follow.
         </p>
-        <dl className="mt-8 border-b border-line">
-          {LEVER_STORY.map(([name, text]) => (
-            <div key={name} className="grid gap-1 border-t border-line py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
-              <dt className="font-semibold">{name}</dt>
-              <dd>{text}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-12 grid gap-8 md:grid-cols-[3fr_2fr]">
+        <Reveal>
+          <ul className="mt-10 grid gap-px overflow-hidden rounded-3xl bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {PROVIDERS.map((p) => (
+              <li key={p.id} className="bg-panel">
+                <a href={p.url} rel="noreferrer" className="block h-full p-6 hover:bg-mint sm:p-8">
+                  <span className="block text-2xl font-semibold tracking-tight">{p.name}</span>
+                  <span className="mt-1 block">{p.count} models, see the price page</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <div className="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
           <div>
-            <h3 className="mb-3 text-xl">What we assume</h3>
-            <Caveats />
+            <h3 className="mb-4 text-2xl">What we assume</h3>
+            <Assumptions />
           </div>
           <div>
-            <h3 className="mb-3 text-xl">Where the data comes from</h3>
-            <p>
-              {catalogue.models.length} model prices from official provider pages, checked {catalogue.version}. Quality tiers
-              use the{" "}
+            <h3 className="mb-4 text-2xl">Before you switch</h3>
+            <Caveats />
+            <p className="mt-6">
+              Quality tiers use the{" "}
               <a className="link" href={TIER_SOURCE.url} rel="noreferrer">
                 {TIER_SOURCE.name}
               </a>
@@ -105,19 +112,28 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="questions" className="page scroll-mt-6 pt-16 sm:pt-24">
-        <h2 className="text-3xl">Questions</h2>
-        <div className="mt-6 border-b border-line">
+      <section id="questions" className="page grid scroll-mt-6 gap-x-16 gap-y-8 pt-24 sm:pt-40 lg:grid-cols-[1fr_2fr]">
+        <h2 className={H2}>Questions</h2>
+        <div className="border-b border-line">
           {QUESTIONS.map(([q, a]) => (
-            <details key={q} className="border-t border-line">
-              <summary className="py-4 text-lg font-medium">{q}</summary>
-              <p className="max-w-3xl pb-5">{a}</p>
+            <details key={q} className="group border-t border-line">
+              <summary className="flex items-center justify-between gap-6 py-6 text-xl font-medium hover:text-accent">
+                {q}
+                <Toggle />
+              </summary>
+              <p className="max-w-2xl pr-10 pb-6 text-lg">{a}</p>
             </details>
           ))}
         </div>
-        <Link href="#workloads" className="btn mt-10">
-          Scope my LLM costs
-        </Link>
+      </section>
+
+      <section className="page pt-24 sm:pt-40">
+        <div className="rounded-3xl bg-mint px-6 py-16 text-center sm:py-28">
+          <h2 className={H2}>What should your bill be?</h2>
+          <Link href="#start" className="btn mt-8 text-lg">
+            Scope my LLM costs
+          </Link>
+        </div>
       </section>
     </>
   );

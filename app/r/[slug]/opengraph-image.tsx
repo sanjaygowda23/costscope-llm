@@ -22,26 +22,36 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        padding: 72,
-        background: "#ffffff",
-        color: "#111111",
+        padding: "56px 72px",
+        background: "#07231b",
+        color: "#ffffff",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", fontSize: 44 }}>
-        <svg width="60" height="60" viewBox="0 0 64 64" fill="none" style={{ marginRight: 18 }}>
-          <circle cx="32" cy="32" r="23" stroke="#111111" strokeWidth="5" />
-          <path d="M32 2v10M32 52v10M2 32h10M52 32h10" stroke="#111111" strokeWidth="5" />
-          <path d="M20 20h7v24h-7zM28.5 27h7v17h-7zM37 34h7v10h-7z" fill="#0F7B5F" />
+        <svg width="64" height="64" viewBox="3 3 58 58" fill="none" style={{ marginRight: 18 }}>
+          <circle cx="32" cy="32" r="22" stroke="#ffffff" strokeWidth="4" />
+          <path d="M32 5v9M32 50v9M5 32h9M50 32h9" stroke="#ffffff" strokeWidth="4" />
+          <path d="M20 24h6v18h-6zM29 30h6v12h-6zM38 36h6v6h-6z" fill="#ffffff" />
         </svg>
-        Cost<span style={{ color: "#0F7B5F" }}>Scope</span>
+        CostScope
       </div>
       {totals && top ? (
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 150, lineHeight: 1, letterSpacing: -5, color: "#0F7B5F" }}>
+          <div style={{ display: "flex", fontSize: 144, lineHeight: 1, letterSpacing: -5, color: "#7fe0bf" }}>
             {usd(totals.savingAnnual)}
           </div>
           <div style={{ display: "flex", fontSize: 52, marginTop: 12 }}>a year in possible LLM savings</div>
-          <div style={{ display: "flex", fontSize: 34, marginTop: 32, color: "#555555" }}>
+          <div style={{ display: "flex", marginTop: 30, height: 28, width: 1056, background: "#14493a" }}>
+            <div
+              style={{
+                display: "flex",
+                height: 28,
+                width: Math.max(4, totals.baselineMonthly > 0 ? (1056 * totals.finalMonthly) / totals.baselineMonthly : 0),
+                background: "#7fe0bf",
+              }}
+            />
+          </div>
+          <div style={{ display: "flex", fontSize: 34, marginTop: 20, color: "#c9ded6" }}>
             {`From ${usd(totals.baselineMonthly)} to ${usd(totals.finalMonthly)} a month. Biggest lever: ${LEVER_LABELS[top].replace(/^./, (c) => c.toLowerCase())}.`}
           </div>
         </div>

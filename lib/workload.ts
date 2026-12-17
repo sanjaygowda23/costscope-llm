@@ -60,6 +60,35 @@ export const EXAMPLE_LINES: WorkloadLine[] = [
   },
 ];
 
+/** One-click examples on the home page. The first two together are EXAMPLE_LINES. */
+export const DEMO_LINES: WorkloadLine[] = [
+  ...EXAMPLE_LINES,
+  {
+    id: "example-3",
+    label: "Code assistant",
+    modelId: "anthropic/claude-opus-4-8",
+    requestsPerMonth: 60000,
+    avgInputTokens: 6000,
+    avgOutputTokens: 900,
+    taskType: "codegen",
+    quality: "frontier",
+    cachedPrefixShare: 0.7,
+    batchableShare: 0,
+  },
+  {
+    id: "example-4",
+    label: "Docs search",
+    modelId: "openai/gpt-4.1",
+    requestsPerMonth: 200000,
+    avgInputTokens: 4000,
+    avgOutputTokens: 250,
+    taskType: "rag",
+    quality: "good_enough",
+    cachedPrefixShare: 0.4,
+    batchableShare: 0,
+  },
+];
+
 /** Reads ?tasks=chat,rag from a shared report's "run your own" link. */
 export function tasksFromQuery(search: string): TaskType[] {
   const wanted = (new URLSearchParams(search).get("tasks") ?? "").split(",");

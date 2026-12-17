@@ -54,7 +54,7 @@ Vercel applies a changed variable only after a redeploy. That includes turning t
 
 1. **One Next.js app, no separate backend.** One repo and one deploy. The cost is that the server code is tied to Next.js routes.
 2. **The engine runs in the browser, and again on the server when saving.** Results are instant, and nobody can save made-up numbers.
-3. **A hand-built SVG chart instead of a chart library.** It needs five bars. This keeps the page light, at the price of no hover details.
+3. **A hand-built SVG chart instead of a chart library.** It shows the bill after each of the five levers, with a magnified scale when one lever removes most of it. This keeps the page light, at the price of no hover details.
 4. **Budget is reserved before each AI call.** Reserving the worst case in one SQL statement means simultaneous requests cannot pass the cap. It also refuses some calls we could have afforded.
 5. **A fixed lever order instead of searching for the best one.** People can follow it and check it by hand.
 
@@ -66,4 +66,4 @@ Vercel applies a changed variable only after a redeploy. That includes turning t
 
 ## Quality
 
-Lighthouse on mobile scored 100 for performance, accessibility and best practices on the home and results pages. This was a local production build on 2026-12-17, so run it again on the live URL.
+Lighthouse on mobile scored 100 for performance, accessibility and best practices on the home page, and 99, 100 and 100 on the results page. This was a local production build on 2026-12-17, so run it again on the live URL.

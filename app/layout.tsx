@@ -16,11 +16,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: "CostScope: see what your LLM bill should be", template: "%s | CostScope" },
   description,
-  openGraph: { title: "CostScope: see what your LLM bill should be", description, siteName: "CostScope", type: "website" },
+  openGraph: {
+    title: "CostScope: see what your LLM bill should be",
+    description,
+    siteName: "CostScope",
+    type: "website",
+  },
   twitter: { card: "summary" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#07231b" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -29,17 +34,23 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:bg-white focus:p-3">
           Skip to content
         </a>
-        <header className="border-b border-line">
-          <div className="page flex min-h-16 items-center justify-between gap-4">
+        <header className="on-night">
+          <div className="page flex min-h-20 items-center justify-between gap-4">
             <Link href="/" aria-label="CostScope home" className="flex">
               <Logo />
             </Link>
-            <nav aria-label="Main" className="flex gap-5">
-              <Link href="/#method" className="py-2 hover:text-accent">
+            <nav aria-label="Main" className="flex items-center gap-6">
+              <Link href="/#method" className="py-2 hover:text-mint max-md:hidden">
                 Method
               </Link>
-              <Link href="/#questions" className="py-2 hover:text-accent">
+              <Link href="/#sources" className="py-2 hover:text-mint max-md:hidden">
+                Prices
+              </Link>
+              <Link href="/#questions" className="py-2 hover:text-mint max-md:hidden">
                 Questions
+              </Link>
+              <Link href="/#start" className="btn-light">
+                Scope my costs
               </Link>
             </nav>
           </div>
@@ -47,16 +58,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main" className="flex-1">
           {children}
         </main>
-        <footer className="mt-24 border-t border-line bg-panel">
-          <div className="page flex flex-col gap-4 py-12 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <Logo />
-              <p className="mt-3 max-w-md text-muted">
-                A free tool from Meterline, a fictional company created for a hiring assignment.
-              </p>
-            </div>
-            <p className="text-muted">Prices checked {catalogue.version}</p>
+        <footer className="on-night mt-24 overflow-hidden sm:mt-40">
+          <div className="page flex flex-col gap-4 pt-16 sm:flex-row sm:items-end sm:justify-between">
+            <p className="max-w-md">A free tool from Meterline, a fictional company created for a hiring assignment.</p>
+            <p>Prices checked {catalogue.version}</p>
           </div>
+          <p
+            aria-hidden="true"
+            className="page -mb-[0.06em] pt-8 text-[19.5vw] leading-none font-semibold tracking-[-0.06em] text-accent min-[1200px]:text-[15rem]"
+          >
+            CostScope
+          </p>
         </footer>
       </body>
     </html>

@@ -112,7 +112,7 @@ export function LeadForm({ lines, wantsCall, onWantsCall, emailRef }: Props) {
         </div>
         <div>
           <label htmlFor="spendBand" className="mb-1 block font-medium">Monthly spend (optional)</label>
-          <select id="spendBand" name="spendBand" className="field" defaultValue="">
+          <select id="spendBand" name="spendBand" className="field-select" defaultValue="">
             <option value="">Prefer not to say</option>
             {SPEND_BANDS.map((b) => (
               <option key={b} value={b}>{SPEND_LABELS[b]}</option>

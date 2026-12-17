@@ -9,8 +9,12 @@
   --color-accent: #0f7b5f;
   --color-accent-dark: #0a5c47;
   --color-error: #b3261e;
+  /* The accent taken down to near-black for dark fields, and up to a tint that reads on them. */
+  --color-night: #07231b;
+  --color-night-soft: #0d3529;
+  --color-mint: #7fe0bf;
   --font-sans: var(--font-inter), Arial, sans-serif;
-  --container-page: 1080px;
+  --container-page: 1200px;
 }
 
 @layer base {
@@ -32,8 +36,16 @@
     outline: 3px solid var(--color-accent);
     outline-offset: 2px;
   }
+  ::selection {
+    background: var(--color-accent);
+    color: #ffffff;
+  }
   summary {
     cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
@@ -42,11 +54,11 @@
 }
 
 @utility btn {
-  @apply inline-flex min-h-11 cursor-pointer items-center justify-center border border-accent bg-accent px-5 py-2 font-medium text-white transition-opacity duration-150 hover:bg-accent-dark active:opacity-80 disabled:cursor-default disabled:opacity-60;
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-accent bg-accent px-6 py-2 font-medium text-white transition-transform duration-150 ease-out hover:border-accent-dark hover:bg-accent-dark active:translate-y-px disabled:cursor-default disabled:opacity-60;
 }
 
 @utility btn-quiet {
-  @apply inline-flex min-h-11 cursor-pointer items-center justify-center border border-field bg-white px-5 py-2 font-medium text-ink transition-opacity duration-150 hover:bg-panel active:opacity-80 disabled:cursor-default disabled:opacity-60;
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-field bg-white px-6 py-2 font-medium text-ink transition-transform duration-150 ease-out hover:border-ink hover:bg-panel active:translate-y-px disabled:cursor-default disabled:opacity-60;
 }
 
 @utility link {
@@ -54,25 +66,60 @@
 }
 
 @utility field {
-  @apply min-h-11 w-full border border-field bg-white px-3 py-2 text-base text-ink aria-invalid:border-error;
+  @apply min-h-12 w-full rounded-xl border border-field bg-white px-4 py-2 text-base text-ink placeholder:text-muted hover:border-ink aria-invalid:border-2 aria-invalid:border-error;
 }
 
-@keyframes grow {
-  from {
-    transform: scaleX(0);
+/* A dropdown with our own arrow, so it looks the same in every browser. */
+@utility field-select {
+  @apply field cursor-pointer appearance-none truncate pr-10;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23111111' stroke-width='2'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
+}
+
+@utility btn-light {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-5 py-2 font-medium text-ink transition-transform duration-150 ease-out hover:bg-mint active:translate-y-px;
+}
+
+@utility btn-night {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-mint/50 bg-night px-5 py-2 font-medium text-white transition-transform duration-150 ease-out hover:border-mint hover:bg-night-soft active:translate-y-px;
+}
+
+/* A dark field. Focus rings need the light tint there, and the accent again on cards inside it. */
+@utility on-night {
+  @apply bg-night text-white;
+  & :focus-visible {
+    outline-color: var(--color-mint);
   }
 }
 
-.bar {
-  transform-origin: left;
-  animation: grow 300ms ease-out;
+@utility card {
+  @apply rounded-3xl border border-line bg-white text-ink;
+  & :focus-visible {
+    outline-color: var(--color-accent);
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.turn {
+  transform-origin: center;
+  animation: turn 240s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .turn {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }
-  .bar {
-    animation: none;
+  * {
+    transition: none !important;
   }
 }

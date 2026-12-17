@@ -2,6 +2,7 @@ import { modelName } from "@/lib/catalogue";
 import type { LineResult, ReportResult } from "@/lib/engine/types";
 import { num, pct, savingShare, usd } from "@/lib/format";
 import { TASK_LABELS, type WorkloadLine } from "@/lib/schema";
+import { Arrow, Toggle } from "../Icons";
 import { LEVER_LABELS } from "./LeverChart";
 
 type Line = Omit<WorkloadLine, "inferred">;
@@ -12,8 +13,11 @@ const headRight = "whitespace-nowrap px-3 py-2 text-right font-medium first:pl-0
 
 function Steps({ r }: { r: LineResult }) {
   return (
-    <details className="mt-6">
-      <summary className="link py-2">See the cost after each lever</summary>
+    <details className="group mt-6 border-t border-line">
+      <summary className="flex min-h-12 items-center justify-between gap-4 py-3 font-medium hover:text-accent">
+        Cost after each lever
+        <Toggle />
+      </summary>
       <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Cost after each lever">
         <table className="w-full min-w-xl">
           <thead>
@@ -49,8 +53,8 @@ function Steps({ r }: { r: LineResult }) {
 function Alternatives({ r }: { r: LineResult }) {
   if (r.alternatives.length === 0) return <p className="mt-6 text-muted">No other model meets this quality need.</p>;
   return (
-    <div className="mt-6">
-      <h4 className="font-semibold">Other models that meet your need</h4>
+    <div className="mt-8">
+      <h4 className="text-lg font-semibold">Other models that meet your need</h4>
       <div className="mt-1 overflow-x-auto" tabIndex={0} role="region" aria-label="Other models that meet your need">
         <table className="w-full min-w-xl">
           <thead>
@@ -78,46 +82,63 @@ function Alternatives({ r }: { r: LineResult }) {
   );
 }
 
+function CostBar({ label, cost, of }: { label: string; cost: number; of: number }) {
+  return (
+    <div className="grid grid-cols-[3rem_1fr_5rem] items-center gap-3">
+      <dt>{label}</dt>
+      <dd className="order-last text-right font-medium">{usd(cost)}</dd>
+      <svg viewBox="0 0 100 10" preserveAspectRatio="none" className="h-5 w-full rounded-sm bg-accent/15" aria-hidden="true">
+        <rect width={of > 0 ? Math.max(0.4, (cost / of) * 100) : 0} height="10" className="fill-accent" />
+      </svg>
+    </div>
+  );
+}
+
 function LineCard({ r, line, index }: { r: LineResult; line: Line; index: number }) {
   const title = line.label.trim() || `Workload ${index + 1}`;
   if (r.status === "unknown_model") {
     return (
-      <article className="border border-line p-4 sm:p-6">
+      <article className="card p-5 sm:p-10">
         <h3 className="text-xl">{title}</h3>
         <p className="mt-2">{r.reason}</p>
       </article>
     );
   }
   const saving = r.baselineMonthly - r.finalMonthly;
+  const switches = r.recommendedModelId !== line.modelId;
   return (
-    <article className="min-w-0 border border-line p-4 sm:p-6">
+    <article className="min-w-0 card p-5 sm:p-10">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h3 className="text-xl">{title}</h3>
+        <h3 className="text-2xl">{title}</h3>
         <p className="text-muted">
           {TASK_LABELS[line.taskType]}, {num(line.requestsPerMonth)} requests a month
         </p>
       </div>
-      <dl className="mt-4 grid gap-4 sm:grid-cols-3">
+      <div className="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-[1fr_auto]">
         <div>
-          <dt className="text-muted">Now</dt>
-          <dd className="font-medium">{modelName(line.modelId)}</dd>
-          <dd>{usd(r.baselineMonthly)} a month</dd>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xl font-medium sm:text-2xl">
+            <span>{modelName(line.modelId)}</span>
+            {switches ? (
+              <>
+                <Arrow />
+                <span>{modelName(r.recommendedModelId)}</span>
+              </>
+            ) : (
+              <span className="text-base font-normal text-muted">stays</span>
+            )}
+          </p>
+          {r.routedModelId && <p className="mt-1">Easy requests go to {modelName(r.routedModelId)}</p>}
+          <p className="mt-3">{r.reason}</p>
         </div>
-        <div>
-          <dt className="text-muted">Change to</dt>
-          <dd className="font-medium">
-            {r.recommendedModelId === line.modelId ? "Same model" : modelName(r.recommendedModelId)}
-            {r.routedModelId && `, easy requests to ${modelName(r.routedModelId)}`}
-          </dd>
-          <dd>{usd(r.finalMonthly)} a month</dd>
-        </div>
-        <div>
-          <dt className="text-muted">Saving</dt>
-          <dd className="font-medium text-accent">{usd(saving)} a month</dd>
-          <dd>{pct(savingShare(saving, r.baselineMonthly))} less</dd>
-        </div>
+        <p className="lg:text-right">
+          <span className="block text-4xl font-semibold tracking-tighter text-accent sm:text-5xl">{usd(saving)}</span>
+          saved a month, {pct(savingShare(saving, r.baselineMonthly))} less
+        </p>
+      </div>
+      <dl className="mt-6 grid gap-2">
+        <CostBar label="Now" cost={r.baselineMonthly} of={r.baselineMonthly} />
+        <CostBar label="After" cost={r.finalMonthly} of={r.baselineMonthly} />
       </dl>
-      <p className="mt-4">{r.reason}</p>
       <Alternatives r={r} />
       <Steps r={r} />
     </article>
@@ -127,8 +148,8 @@ function LineCard({ r, line, index }: { r: LineResult; line: Line; index: number
 export function LineBreakdown({ lines, result }: { lines: Line[]; result: ReportResult }) {
   return (
     <section>
-      <h2 className="text-3xl">What to change, workload by workload</h2>
-      <div className="mt-6 grid gap-6">
+      <h2 className="text-3xl tracking-tighter sm:text-5xl">What to change, workload by workload</h2>
+      <div className="mt-8 grid gap-6">
         {result.lines.map((r, i) => (
           <LineCard key={r.lineId} r={r} line={lines[i]} index={i} />
         ))}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { HeroArt } from "@/components/HeroArt";
 import { Headline } from "@/components/report/Headline";
 import { LeverChart } from "@/components/report/LeverChart";
 import { LineBreakdown } from "@/components/report/LineBreakdown";
@@ -36,23 +37,30 @@ export default async function SharedReport({ params }: Props) {
   const auditLink = `/?tasks=${tasks}#workloads`;
 
   return (
-    <div className="page grid gap-16 py-12 *:min-w-0 sm:gap-24 sm:py-16">
-      <div>
-        <Headline result={result} shared />
-        <a href={auditLink} className="btn mt-8">
-          Run your own audit
-        </a>
+    <>
+      <div className="on-night relative overflow-hidden">
+        <HeroArt quiet />
+        <div className="page relative pt-10 pb-40 sm:pt-16 sm:pb-52">
+          <Headline result={result} shared />
+          <a href={auditLink} className="btn-light mt-8">
+            Run your own audit
+          </a>
+        </div>
       </div>
-      <LeverChart result={result} />
-      <LineBreakdown lines={lines} result={result} />
-      <Method result={result} />
-      <section className="bg-ink p-6 text-white sm:p-10">
-        <h2 className="text-3xl">What would yours be?</h2>
-        <p className="mt-3 max-w-xl">Enter your model, volume and token counts. You see the result before we ask for an email.</p>
-        <a href={auditLink} className="btn mt-6">
-          Run your own audit
-        </a>
-      </section>
-    </div>
+      <div className="page relative -mt-24 grid gap-16 *:min-w-0 sm:-mt-32 sm:gap-28">
+        <LeverChart result={result} />
+        <LineBreakdown lines={lines} result={result} />
+        <Method result={result} />
+        <section className="rounded-3xl bg-mint p-6 sm:p-16">
+          <h2 className="text-4xl sm:text-5xl">What would yours be?</h2>
+          <p className="mt-3 max-w-xl">
+            Enter your model, volume and token counts. You see the result before we ask for an email.
+          </p>
+          <a href={auditLink} className="btn mt-6">
+            Run your own audit
+          </a>
+        </section>
+      </div>
+    </>
   );
 }
