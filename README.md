@@ -1,0 +1,69 @@
+# CostScope
+
+CostScope shows a team what its LLM bill should be. An engineer describes a workload, and it works out the saving from a cheaper model, routing, caching, batch and committed capacity, with a source for every price. It is for engineering leads and founding engineers who own an LLM bill, and it is a lead magnet for Meterline, the fictional company in the brief.
+
+**Live URL:** TODO, add after deploying
+**Demo video:** TODO, add a link that opens without signing in
+
+The name: CostScope puts your LLM bill under a scope, showing every model, lever and price with its source.
+
+![Home page with the workload description box](docs/screenshots/home.png)
+![Results page with yearly saving and lever chart](docs/screenshots/results.png)
+![One workload with alternatives and the cost after each lever](docs/screenshots/breakdown.png)
+
+## Quick start
+
+You need Node 20.9 or later.
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open http://localhost:3000. With the example settings, reports are kept in memory and the AI helper is off, so you need no accounts.
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs all tests |
+| `npm run lint` | Checks code style |
+| `npm run typecheck` | Checks types |
+| `npm run build` | Builds for production |
+| `npm run data` | Rebuilds tiers and the two data docs after a price change |
+
+## Deploy
+
+1. Create a Supabase project and run `supabase/schema.sql` in its SQL editor.
+2. Create a Resend key and verify a sending domain.
+3. Create a Gemini API key on a project with no billing. Add a Groq key as a backup if you want one.
+4. Import the repo in Vercel and set the variables below.
+5. Deploy, save a report, and check that the email arrives.
+
+| Variable | Needed for |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Links in emails and previews |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Saving reports, rate limits and the spend cap |
+| `IP_HASH_SALT` | Hashing IP addresses. Saving fails without it in production. |
+| `AI_ENABLED`, `GEMINI_API_KEY`, `GROQ_API_KEY` | The AI helper |
+| `DAILY_LLM_CAP_USD` | Lowering the daily cap. It can never go above $4. |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Report emails |
+
+Vercel applies a changed variable only after a redeploy. That includes turning the AI off with `AI_ENABLED`.
+
+## Decisions
+
+1. **One Next.js app, no separate backend.** One repo and one deploy. The cost is that the server code is tied to Next.js routes.
+2. **The engine runs in the browser, and again on the server when saving.** Results are instant, and nobody can save made-up numbers.
+3. **A hand-built SVG chart instead of a chart library.** It needs five bars. This keeps the page light, at the price of no hover details.
+4. **Budget is reserved before each AI call.** Reserving the worst case in one SQL statement means simultaneous requests cannot pass the cap. It also refuses some calls we could have afforded.
+5. **A fixed lever order instead of searching for the best one.** People can follow it and check it by hand.
+
+## Known limits
+
+- Price-drop signups are stored, but nothing sends the alerts yet.
+- Today's cost assumes list price. Someone already using caching or batch will see too large a saving.
+- Quality tiers come from one general index, not a test for each task. See [MODEL_TIERS.md](MODEL_TIERS.md).
+
+## Quality
+
+Lighthouse on mobile scored 100 for performance, accessibility and best practices on the home and results pages. This was a local production build on 2026-12-17, so run it again on the live URL.
