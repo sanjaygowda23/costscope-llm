@@ -1,0 +1,20 @@
+{
+  "checkedOn": "2026-12-17",
+  "source": { "name": "Artificial Analysis Intelligence Index", "url": "https://artificialanalysis.ai/leaderboards/models" },
+  "tasks": {
+    "chat": { "label": "Chat", "tier1": 0.75, "tier2": 0.4, "why": "Users notice weak answers, but most turns are routine" },
+    "classification": { "label": "Classification", "tier1": 0.6, "tier2": 0.15, "why": "Short, constrained outputs that are easy to check" },
+    "summarisation": { "label": "Summarisation", "tier1": 0.6, "tier2": 0.15, "why": "The source text is in the prompt, so less reasoning is needed" },
+    "codegen": { "label": "Code generation", "tier1": 0.85, "tier2": 0.6, "why": "Small quality gaps turn into broken builds" },
+    "rag": { "label": "RAG and Q&A", "tier1": 0.75, "tier2": 0.4, "why": "Retrieval supplies the facts, but the answer must stay faithful to them" },
+    "agentic": { "label": "Agentic", "tier1": 0.85, "tier2": 0.6, "why": "One weak step can break the whole chain" }
+  },
+  "providerNotes": [
+    { "provider": "OpenAI", "rule": "Cache writes cost 1.25x input on GPT-5.6 and later, and nothing extra on older models. The minimum prefix is 1,024 tokens; OpenAI says it varies on older models, where we also use 1,024. Batch has its own cached-input price, so the discounts combine.", "url": "https://developers.openai.com/api/docs/guides/prompt-caching" },
+    { "provider": "Anthropic", "rule": "5-minute cache writes at 1.25x input. Caching multipliers stack with the 50% batch discount.", "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching" },
+    { "provider": "Google", "rule": "Implicit caching with no write or storage fee, from 4,096 input tokens. Batch lists its own half-price cached rate.", "url": "https://ai.google.dev/gemini-api/docs/caching" },
+    { "provider": "Mistral", "rule": "Batch is 50% off. The docs do not say whether it combines with caching, so we assume it does not.", "url": "https://docs.mistral.ai/inference/batch-processing" },
+    { "provider": "DeepSeek", "rule": "Peak rates used. Off-peak hours cost half, including cached input, so work that can wait is priced off-peak.", "url": "https://api-docs.deepseek.com/quick_start/pricing" },
+    { "provider": "Together AI", "rule": "The 50% batch discount covers only two audio models, so chat models get zero batch saving. The minimum cacheable prefix is not published as one number, so none is applied.", "url": "https://docs.together.ai/docs/batch-inference" }
+  ]
+}

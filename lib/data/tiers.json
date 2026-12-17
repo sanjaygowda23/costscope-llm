@@ -1,0 +1,650 @@
+{
+  "source": {
+    "name": "Artificial Analysis Intelligence Index",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+  },
+  "checkedOn": "2026-12-17",
+  "bestScore": 65,
+  "models": {
+    "openai/gpt-6.3-astra": {
+      "chat": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "openai/gpt-6.2-sol": {
+      "chat": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "openai/gpt-6.1-terra": {
+      "chat": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "openai/gpt-6-luna": {
+      "chat": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "anthropic/claude-fable-5-2": {
+      "chat": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "anthropic/claude-opus-5-5": {
+      "chat": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "anthropic/claude-sonnet-5-5": {
+      "chat": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "anthropic/claude-haiku-5-5": {
+      "chat": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "google/gemini-4-carbon": {
+      "chat": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "google/gemini-4-neon": {
+      "chat": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "google/gemini-4-hydrogen": {
+      "chat": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "google/gemini-3.5-flash-lite": {
+      "chat": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "mistral/mistral-large-4": {
+      "chat": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "mistral/mistral-small-4": {
+      "chat": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "mistral/ministral-3-3b": {
+      "chat": {
+        "tier": 3,
+        "judgment": true,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 3,
+        "judgment": true,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 3,
+        "judgment": true,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 3,
+        "judgment": true,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 3,
+        "judgment": true,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 3,
+        "judgment": true,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "deepseek/deepseek-v4-pro": {
+      "chat": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "deepseek/deepseek-v4.1-flash": {
+      "chat": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "together/kimi-k3.1-pro": {
+      "chat": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 1,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "together/minimax-m3.1-flash": {
+      "chat": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 2,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 3,
+        "judgment": false,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    },
+    "together/qwen3.5-9b": {
+      "chat": {
+        "tier": 3,
+        "judgment": true,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "classification": {
+        "tier": 3,
+        "judgment": true,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "summarisation": {
+        "tier": 3,
+        "judgment": true,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "codegen": {
+        "tier": 3,
+        "judgment": true,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "rag": {
+        "tier": 3,
+        "judgment": true,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      "agentic": {
+        "tier": 3,
+        "judgment": true,
+        "source": "https://artificialanalysis.ai/leaderboards/models"
+      }
+    }
+  }
+}
