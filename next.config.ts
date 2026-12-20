@@ -17,6 +17,10 @@ const csp = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Both options write AGENTS.md during `next dev`. Turning off agentUpgrade also stops upgrade
+  // reminders, so run `npm audit` to check for security fixes.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   turbopack: { root: import.meta.dirname },
   async headers() {
     return [

@@ -50,6 +50,29 @@ Open http://localhost:3000. With the example settings, reports are kept in memor
 
 Vercel applies a changed variable only after a redeploy. That includes turning the AI off with `AI_ENABLED`.
 
+## Documents
+
+| Topic | Files |
+| --- | --- |
+| How it is built | [ARCHITECTURE](ARCHITECTURE.md), [TESTS](TESTS.md), [PROMPTS](PROMPTS.md) |
+| Where the data comes from | [PRICING_SOURCES](PRICING_SOURCES.md), [MODEL_TIERS](MODEL_TIERS.md) |
+| Business | [GTM](GTM.md), [UNIT_ECONOMICS](UNIT_ECONOMICS.md), [METRICS](METRICS.md), [LANDING_COPY](LANDING_COPY.md), [CUSTOMER_CONVERSATIONS](CUSTOMER_CONVERSATIONS.md) |
+| Build diary | [BUILD_LOG](BUILD_LOG.md), [RETRO](RETRO.md) |
+
+## Folders
+
+| Folder | What is in it |
+| --- | --- |
+| `app/` | Pages, API routes and share images |
+| `components/` | Form, results and page sections |
+| `lib/engine/` | The cost engine and its tests |
+| `lib/data/` | Prices and quality tiers |
+| `lib/` | Checks, AI calls, limits, database and email |
+| `supabase/` | Database tables and the spend cap |
+| `scripts/` | Rebuilds the data files and the two data docs |
+| `public/` | Logos |
+| `docs/screenshots/` | Images used in this file |
+
 ## Decisions
 
 1. **One Next.js app, no separate backend.** One repo and one deploy. The cost is that the server code is tied to Next.js routes.
