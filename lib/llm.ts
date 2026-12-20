@@ -1,4 +1,5 @@
 import "server-only";
+import { env } from "./env";
 import { findModel } from "./catalogue";
 import { OUTPUT_JSON_SCHEMA, SYSTEM_PROMPT } from "./prompt";
 
@@ -128,10 +129,12 @@ function groq(key: string): Provider {
 /** Configured providers in the order they are tried. */
 export function getProviders(): Provider[] {
   const list: Provider[] = [];
-  if (process.env.GEMINI_API_KEY) list.push(gemini(process.env.GEMINI_API_KEY));
-  if (process.env.GROQ_API_KEY) list.push(groq(process.env.GROQ_API_KEY));
+  const geminiKey = env("GEMINI_API_KEY");
+  const groqKey = env("GROQ_API_KEY");
+  if (geminiKey) list.push(gemini(geminiKey));
+  if (groqKey) list.push(groq(groqKey));
   return list;
 }
 
 /** AI is on only when it is switched on and at least one key exists. */
-export const aiConfigured = () => process.env.AI_ENABLED === "true" && getProviders().length > 0;
+export const aiConfigured = () => env("AI_ENABLED") === "true" && getProviders().length > 0;

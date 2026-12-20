@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { env } from "./env";
 import type { Store } from "./store";
 
 export const DEFAULT_DAILY_CAP_USD = 4;
@@ -15,7 +16,7 @@ export const LIMITS = {
 export const MAX_EMAILS_PER_ADDRESS = 5;
 
 /** The daily cap in USD. It can be lowered for testing but never raised above $4. */
-export function dailyCap(value = process.env.DAILY_LLM_CAP_USD): number {
+export function dailyCap(value = env("DAILY_LLM_CAP_USD")): number {
   const n = value === undefined || value === "" ? DEFAULT_DAILY_CAP_USD : Number(value);
   return Number.isFinite(n) && n >= 0 ? Math.min(n, DEFAULT_DAILY_CAP_USD) : 0;
 }
@@ -23,7 +24,7 @@ export function dailyCap(value = process.env.DAILY_LLM_CAP_USD): number {
 export const utcDay = (now = new Date()) => now.toISOString().slice(0, 10);
 
 function salted(value: string): string {
-  const salt = process.env.IP_HASH_SALT;
+  const salt = env("IP_HASH_SALT");
   // An unsalted IPv4 hash can be reversed by trying every address.
   if (!salt && process.env.VERCEL) throw new Error("IP_HASH_SALT is not set");
   return createHash("sha256").update(`${salt || "local-only"}:${value}`).digest("hex");

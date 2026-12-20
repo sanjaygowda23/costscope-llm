@@ -1,6 +1,7 @@
 import "server-only";
 import { Resend } from "resend";
 import { modelName } from "./catalogue";
+import { env } from "./env";
 import { usd } from "./format";
 import type { PublicReport } from "./report";
 
@@ -42,8 +43,8 @@ ${call ? `<p>${escapeHtml(call)}</p>` : ""}
 
 /** Sends the report link. Returns false when email is off or fails; the lead is already stored. */
 export async function sendReportEmail(to: string, report: PublicReport, url: string, wantsCall: boolean): Promise<boolean> {
-  const key = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM;
+  const key = env("RESEND_API_KEY");
+  const from = env("EMAIL_FROM");
   if (!key || !from) {
     console.warn("email: RESEND_API_KEY or EMAIL_FROM is not set, so nothing was sent");
     return false;

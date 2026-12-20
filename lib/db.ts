@@ -1,6 +1,7 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { PublicReport } from "./report";
+import { baseUrl, env } from "./env";
 import { MemoryStore, type Lead, type Store } from "./store";
 
 class SupabaseStore implements Store {
@@ -59,8 +60,8 @@ const shared = globalThis as typeof globalThis & { __costscopeStore?: Store };
  */
 export function getStore(): Store | null {
   if (shared.__costscopeStore) return shared.__costscopeStore;
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = baseUrl(env("SUPABASE_URL"));
+  const key = env("SUPABASE_SERVICE_ROLE_KEY");
   if (url && key) {
     shared.__costscopeStore = new SupabaseStore(createClient(url, key, { auth: { persistSession: false } }));
   } else if (process.env.LOCAL_MEMORY_STORE === "true" && !process.env.VERCEL) {
