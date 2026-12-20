@@ -10,6 +10,8 @@ beforeAll(async () => {
   db = new PGlite();
   await db.exec("create role anon; create role authenticated; create role service_role bypassrls;");
   await db.exec("grant usage on schema public to anon, authenticated, service_role;");
+  // Supabase's default: new tables in public are granted to the public roles.
+  await db.exec("alter default privileges in schema public grant all on tables to anon, authenticated;");
   const schema = readFileSync(new URL("./schema.sql", import.meta.url), "utf8");
   await db.exec(schema);
   await db.exec(schema); // Safe to run twice
@@ -26,6 +28,17 @@ test("reserve_spend never lets many requests at once pass the cap", async () => 
 test("hit_rate_limit allows the limit and refuses the next hit", async () => {
   const hit = () => one("select public.hit_rate_limit('k', date_trunc('minute', now()), 2)");
   expect([await hit(), await hit(), await hit()]).toEqual([true, true, false]);
+});
+
+test("the public roles have no access to any table", async () => {
+  const tables = ["reports", "leads", "price_alerts", "llm_usage", "rate_limits"];
+  for (const role of ["anon", "authenticated"]) {
+    for (const table of tables) {
+      for (const right of ["select", "insert", "update", "delete"]) {
+        expect(await one("select has_table_privilege($1, $2, $3)", [role, `public.${table}`, right])).toBe(false);
+      }
+    }
+  }
 });
 
 test("save_report stores both rows, and the public key can read neither", async () => {

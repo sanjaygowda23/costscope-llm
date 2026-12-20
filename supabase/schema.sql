@@ -125,3 +125,9 @@ grant execute on function public.hit_rate_limit(text, timestamptz, integer) to s
 grant execute on function public.save_report(text, jsonb, jsonb, text, text, text, text, text, boolean, text) to service_role;
 grant select, insert, update, delete
   on public.reports, public.leads, public.price_alerts, public.llm_usage, public.rate_limits to service_role;
+
+-- Supabase gives the public roles access to new tables by default. Row Level Security already
+-- returns them no rows; taking the grants away as well means they cannot touch the tables at all.
+revoke all
+  on public.reports, public.leads, public.price_alerts, public.llm_usage, public.rate_limits
+  from public, anon, authenticated;

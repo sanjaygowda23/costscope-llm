@@ -2,7 +2,7 @@
 
 Run everything with `npm test`. Run one area with, for example, `npx vitest run lib/engine`.
 
-There are 52 tests in 12 files. They need no keys, database server or network.
+There are 53 tests in 12 files. They need no keys, database server or network.
 
 | File | What it covers |
 | --- | --- |
@@ -17,7 +17,7 @@ There are 52 tests in 12 files. They need no keys, database server or network.
 | `lib/guard.test.ts` | Spend over the cap is refused; the cap cannot be raised; the sixth request in a minute is refused; IP addresses are hashed |
 | `lib/steps.test.ts` | The chart starts at today's bill and ends at the optimised one; it magnifies only when the first lever leaves a sliver |
 | `lib/workload.test.ts` | A line stays valid after any edit; shared links can preset only known tasks; every home page example is valid, priced and saves money |
-| `supabase/schema.test.ts` | Runs `schema.sql` in Postgres: 30 simultaneous requests cannot pass the cap; rate limits count correctly; the public role cannot read leads or reports |
+| `supabase/schema.test.ts` | Runs `schema.sql` in Postgres: 30 simultaneous requests cannot pass the cap; rate limits count correctly; the public roles have no rights on any table, even with Supabase's default grants; and they cannot read leads or reports |
 
 ## Checked by hand, not in CI
 
