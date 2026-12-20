@@ -2,7 +2,7 @@
 
 CostScope shows a team what its LLM bill should be. An engineer describes a workload, and it works out the saving from a cheaper model, routing, caching, batch and committed capacity, with a source for every price. It is for engineering leads and founding engineers who own an LLM bill, and it is a lead magnet for Meterline, the fictional company in the brief.
 
-**Live URL:** TODO, add after deploying
+**Live URL:** https://costscope-llm.vercel.app
 **Demo video:** TODO, add a link that opens without signing in
 
 The name: CostScope puts your LLM bill under a scope, showing every model, lever and price with its source.
@@ -90,4 +90,14 @@ Vercel applies a changed variable only after a redeploy. That includes turning t
 
 ## Quality
 
-Lighthouse on mobile scored 100 for performance, accessibility and best practices on the home page, and 99, 100 and 100 on the results page. This was a local production build on 2026-12-17, so run it again on the live URL.
+Lighthouse on mobile, run on the live URL on 2026-12-20. The target is 85 for performance and 90 for the other two.
+
+| Page | Performance | Accessibility | Best practices |
+| --- | --- | --- | --- |
+| Home | 99 | 100 | 100 |
+| Results | 96 | 100 | 100 |
+| Shared report | 99 | 100 | 100 |
+
+![Lighthouse scores for the home page: 99, 100, 100](docs/screenshots/lighthouse-home.png)
+![Lighthouse scores for the results page: 96, 100, 100](docs/screenshots/lighthouse-results.png)
+![Lighthouse scores for a shared report: 99, 100, 100](docs/screenshots/lighthouse-report.png)
