@@ -8,7 +8,12 @@ import { Method } from "@/components/report/Method";
 import { usd } from "@/lib/format";
 import { loadReport } from "@/lib/load-report";
 
-export const dynamic = "force-dynamic";
+// A saved report never changes, so each page is rendered on its first visit and then served
+// from the cache. An empty list means no report is built ahead of time.
+export const revalidate = false;
+export function generateStaticParams() {
+  return [];
+}
 
 type Props = { params: Promise<{ slug: string }> };
 

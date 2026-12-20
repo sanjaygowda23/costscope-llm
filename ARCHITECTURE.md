@@ -77,6 +77,7 @@ Provider rules are in [PRICING_SOURCES.md](PRICING_SOURCES.md).
 | Tailwind CSS | Small CSS and no component library to load |
 | Zod | One set of rules for the form, AI output and API requests |
 | Supabase Postgres | Real transactions, which the spend cap depends on |
+| Vercel, Mumbai region | Server code runs next to the Supabase database, also in Mumbai, set in `vercel.json`. Each request makes several database calls, and from the default US region each one crossed the world. |
 | Resend | One call to send an email |
 | Gemini 3.5 Flash-Lite, Groq as backup | Both return JSON matching a schema, at low cost |
 | Vitest, with Postgres running in the test process | The spend cap is tested on the real SQL, with no server |
@@ -103,7 +104,7 @@ The highest cost for one Gemini call is $0.0055, so $4 covers at least 727 calls
 
 1. Move rate limits to Redis, so each request does not write to Postgres.
 2. Put emails in a queue with retries.
-3. Cache report pages and share images, since a saved report never changes.
+3. Report pages and share images are already cached: each is made on its first visit and then served from Vercel's cache, since a saved report never changes.
 4. Cache AI results for identical descriptions.
 5. Move to a paid AI plan and raise the cap on purpose, since $4 covers roughly 700 worst-case calls.
 6. Delete old rate-limit rows on a schedule instead of on each request.

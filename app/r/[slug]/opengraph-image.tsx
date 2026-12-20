@@ -7,7 +7,11 @@ import { LEVERS } from "@/lib/schema";
 export const alt = "CostScope report with the yearly LLM saving";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const dynamic = "force-dynamic";
+// Like the page: made on the first request, then cached, because a saved report never changes.
+export const revalidate = false;
+export function generateStaticParams() {
+  return [];
+}
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const report = await loadReport((await params).slug);
