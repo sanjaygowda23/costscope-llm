@@ -34,7 +34,7 @@ Open http://localhost:3000. With the example settings, reports are kept in memor
 ## Deploy
 
 1. Create a Supabase project and run `supabase/schema.sql` in its SQL editor.
-2. Create a Resend key and verify a sending domain.
+2. Create a Resend key and verify a sending domain. Without a domain, set `EMAIL_FROM` to `CostScope <onboarding@resend.dev>`; it then only emails your own Resend address.
 3. Create a Gemini API key on a project with no billing. Add a Groq key as a backup if you want one.
 4. Import the repo in Vercel and set the variables below.
 5. Deploy, save a report, and check that the email arrives.
@@ -84,6 +84,7 @@ Vercel applies a changed variable only after a redeploy. That includes turning t
 ## Known limits
 
 - Price-drop signups are stored, but nothing sends the alerts yet.
+- The live site sends email from Resend's test address because it has no domain of its own. Resend delivers those emails only to the account owner, so other visitors see their report link on the page instead. The report is saved either way.
 - Today's cost assumes list price. Someone already using caching or batch will see too large a saving.
 - Quality tiers come from one general index, not a test for each task. See [MODEL_TIERS.md](MODEL_TIERS.md).
 
