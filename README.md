@@ -57,7 +57,7 @@ Vercel applies a changed variable only after a redeploy. That includes turning t
 | How it is built | [ARCHITECTURE](ARCHITECTURE.md), [TESTS](TESTS.md), [PROMPTS](PROMPTS.md) |
 | Where the data comes from | [PRICING_SOURCES](PRICING_SOURCES.md), [MODEL_TIERS](MODEL_TIERS.md) |
 | Business | [GTM](GTM.md), [UNIT_ECONOMICS](UNIT_ECONOMICS.md), [METRICS](METRICS.md), [LANDING_COPY](LANDING_COPY.md), [CUSTOMER_CONVERSATIONS](CUSTOMER_CONVERSATIONS.md) |
-| Build diary | [BUILD_LOG](BUILD_LOG.md), [RETRO](RETRO.md) |
+| Build diary | [BUILD_LOG](BUILD_LOG.md), [DEVLOG](DEVLOG.md), [RETRO](RETRO.md) |
 
 ## Folders
 
