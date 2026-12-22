@@ -3,7 +3,7 @@
 CostScope shows a team what its LLM bill should be. An engineer describes a workload, and it works out the saving from a cheaper model, routing, caching, batch and committed capacity, with a source for every price. It is for engineering leads and founding engineers who own an LLM bill, and it is a lead magnet for Meterline, the fictional company in the brief.
 
 **Live URL:** https://costscope-llm.vercel.app
-**Demo video:** TODO, add a link that opens without signing in
+**Demo video:** https://youtu.be/Y32Y3eFcntE (3 minutes 24 seconds, narrated with an AI voice)
 
 The name: CostScope puts your LLM bill under a scope, showing every model, lever and price with its source.
 
