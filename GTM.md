@@ -1,6 +1,6 @@
 # Go to market
 
-> Draft written before any customer calls. Check every claim marked (assumed) against the three conversations.
+> Draft written without customer input: my LinkedIn connection requests were not accepted before the deadline, so every claim marked (assumed) is still unchecked.
 
 ## Who it is for
 
